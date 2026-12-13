@@ -1,3 +1,7 @@
+## 14.0.0.2_0_6
+
+- Foundry 14.371: the strain recovery, boost and setback buttons run their bundled script directly. They used a throwaway Macro document, which the new macro ownership and approval rules can refuse for players.
+
 ## 14.0.0.2_0_5
 
 - A weapon rolls with the skill its mods give it (a pistol grip makes a rifle a Ranged: Light weapon), following the system's 2.0.5 skill-changing modifiers.

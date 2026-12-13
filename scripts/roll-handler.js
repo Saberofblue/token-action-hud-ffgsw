@@ -361,20 +361,18 @@ Hooks.once('tokenActionHudCoreApiReady', async (coreModule) => {
                     ui.notifications.warn(game.i18n.localize("tokenActionHud.error.macroCommandMiss"));
                     return null
                 }
-                const MacroData = {
-                    //_id: "";
-                    name: game.i18n.localize(actionId),
-                    type: "script",
-                    author: "",
-                    scope: "global",
-                    command: await command.text()
-                }
                 const scope = {
-                    "name": MacroData.name,
+                    "name": game.i18n.localize(actionId),
                     "tokens": token,
                     "event": event
                 }
-                const macro = new Macro(MacroData).execute(scope)
+                // The script ships with this module, so it is run directly with the variables a script
+                // macro receives. Foundry 14.371 only executes a script Macro for its author or once a
+                // GM has approved it, which a throwaway Macro document can never satisfy.
+                const AsyncFunction = (async () => {}).constructor
+                const run = new AsyncFunction("speaker", "actor", "token", "character", "scope", "name", "tokens", "event", await command.text())
+                const speaker = ChatMessage.implementation.getSpeaker({ actor, token: token?.document ?? token })
+                await run.call(this, speaker, actor, token, game.user.character, scope, scope.name, scope.tokens, scope.event)
             } catch (error) {
                 coreModule.api.Logger.error(actionId, error.message)
                 coreModule.api.Logger.error(error)
